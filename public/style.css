@@ -100,3 +100,18 @@ body:has(#stage:not([hidden])) .hero { padding-block: 0 10px; }
 #stage select { padding: 4px 8px; }
 #canvas { max-height: max(220px, calc(100dvh - 340px)); }
 #resultVideo { max-height: max(220px, calc(100dvh - 170px)); }
+
+/* The demo is decoration: its crosshair must never take a click from the page. */
+.demo svg { pointer-events: none; }
+
+/* Loaded video: no side bars, settings on one line, footer in view. */
+.canvas-wrap { background: transparent; }
+#canvas { width: auto; max-width: 100%; margin: 0 auto; }
+#stage .options { gap: 6px; justify-content: center; }
+#stage .sel { margin-right: 2px; gap: 5px; }
+#stage .chip span { padding: 5px 9px; }
+#stage .actions { justify-content: center; }
+body:has(#stage:not([hidden])) .panel { margin-bottom: 8px; }
+body:has(#stage:not([hidden])) footer { padding-block: 0 8px; text-align: center; }
+body:has(#stage:not([hidden])) footer p { margin: 0; font-size: 11px; }
+#canvas { max-height: max(220px, calc(100dvh - 330px)); }
