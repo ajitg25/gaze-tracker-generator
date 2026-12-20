@@ -480,4 +480,28 @@ export function drawOverlay(ctx, src, faces, opts, t, extra = {}) {
     if (opts.topdown) { drawTopDown(ctx, primary, x, y, size, S); x += size + 8 * S; }
     if (opts.eyes) drawEyeInset(ctx, src, primary, x, y, size * 1.5, size, w, h, S);
   }
+  drawBrand(ctx, w, h, S);
+}
+
+// Site name and address, bottom right of every frame.
+function drawBrand(ctx, w, h, S) {
+  const name = 'GAZE TRACKER';
+  const url = 'gaze-tracker-generator.pages.dev';
+  const big = Math.round(16 * S), small = Math.round(10 * S), pad = 8 * S;
+  ctx.save();
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'right';
+  ctx.font = `600 ${small}px ${MONO}`;
+  let tw = ctx.measureText(url).width;
+  ctx.font = `800 ${big}px ${MONO}`;
+  tw = Math.max(tw, ctx.measureText(name).width);
+  const pw = tw + pad * 2, ph = big + small + pad * 2 + 4 * S;
+  const x = w - pw - 12 * S, y = h - ph - 12 * S;
+  panel(ctx, x, y, pw, ph, S, '215, 255, 63');
+  ctx.fillStyle = '#d7ff3f';
+  ctx.fillText(name, x + pw - pad, y + pad);
+  ctx.font = `600 ${small}px ${MONO}`;
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+  ctx.fillText(url, x + pw - pad, y + pad + big + 4 * S);
+  ctx.restore();
 }
