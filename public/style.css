@@ -83,3 +83,20 @@ button:disabled { opacity: 0.4; cursor: default; }
 footer { font: 12px var(--mono); color: var(--muted); padding-block: 20px 28px; }
 @media (max-width: 800px) { .hero { grid-template-columns: 1fr; gap: 28px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Fit one screen: sizes follow the window height as well as its width. */
+h1 { font-size: clamp(44px, min(8vw, 12vh), 96px); }
+.demo svg { max-height: 52vh; }
+body:has(#stage:not([hidden])) .top { padding-block: 10px; }
+body:has(#stage:not([hidden])) .drop { padding: 8px; display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+body:has(#stage:not([hidden])) .drop strong { font-size: 18px; }
+body:has(#stage:not([hidden])) .status { margin: 6px 0 0; }
+body:has(#stage:not([hidden])) .hero { padding-block: 0 10px; }
+#stage { padding: 12px; }
+#stage .options { margin: 10px 0 0; gap: 8px; font-size: 13px; }
+#stage .actions { margin-top: 10px; }
+#stage button { padding: 8px 20px; font-size: 16px; }
+#stage .chip span { padding: 5px 11px; }
+#stage select { padding: 4px 8px; }
+#canvas { max-height: max(220px, calc(100dvh - 340px)); }
+#resultVideo { max-height: max(220px, calc(100dvh - 170px)); }
