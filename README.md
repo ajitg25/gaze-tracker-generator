@@ -23,7 +23,9 @@ Then open the localhost address in Chrome or Edge.
 ## Deploy
 
 `public/` is the whole site, with no build step. It is hosted on Cloudflare
-Pages, and pushing to GitHub does not redeploy it:
+Pages. Every push to `main` deploys it through GitHub Actions
+(`.github/workflows/deploy.yml`, needs the `CLOUDFLARE_API_TOKEN` repo secret).
+To deploy by hand:
 
 ```
 npx wrangler pages deploy public --project-name gaze-tracker-generator --branch main
